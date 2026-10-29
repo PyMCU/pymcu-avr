@@ -61,13 +61,13 @@ public class GcCollectForcedUnderLivePressureTests
         "    pass\n";
 
     // _gc_heap_top_lo/hi and _heap_start: this exact program's build places them at
-    // SRAM 0x013D/0x013E and 0x0143 (RAMSTART 0x0100 + offsets 61/62/67 -- see
+    // SRAM 0x013B/0x013C and 0x0141 (RAMSTART 0x0100 + offsets 59/60/65 -- see
     // EmitGcSramLayout's layout comment in AvrCodeGen.cs; re-derive from a fresh
     // dist/firmware.gas.asm's ".equ _gc_heap_top_lo"/".equ _heap_start" lines if this
     // source text ever changes, since the offsets depend on the program's own
     // static-storage footprint).
-    private const int HeapTopLo = 0x013D;
-    private const int HeapTopHi = 0x013E;
+    private const int HeapTopLo = 0x013B;
+    private const int HeapTopHi = 0x013C;
 
     [Test]
     public void FlatAndNestedListsSurviveARealCollection_AndTheHeapPointerProvesItRan()
