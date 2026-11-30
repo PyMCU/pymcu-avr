@@ -35,6 +35,49 @@ public class AvrDeviceLayoutTests
         Assert.Contains($".equ RAMEND, 0x{ramStart + ramSize - 1:X4}", asm);
     }
 
+    // _VECTORS_SIZE / 4 in iom328p.h, iom32u4.h and iom2560.h. The table was 26 slots for
+    // every chip: on an ATmega32U4 the handlers for ADC, TWI, Timer3 and Timer4 had no slot,
+    // and program code sat where vectors 26..42 belong.
+    [Theory]
+    [InlineData("atmega328p", 26)]
+    [InlineData("atmega32u4", 43)]
+    [InlineData("atmega2560", 57)]
+    public void VectorTable_HasOneSlotPerVectorOfTheChip(string chip, int vectors)
+    {
+        var asm = Blink(chip).Replace("\r\n", "\n");
+
+        Assert.Equal(vectors - 1, Regex.Matches(asm, @"\tRJMP\t__bad_interrupt\n").Count);
+        Assert.Contains($".org 0x{(vectors - 1) * 2:X4}\n\tRJMP\t__bad_interrupt", asm);
+        Assert.DoesNotContain($".org 0x{vectors * 2:X4}\n\tRJMP", asm);
+    }
+
+    private static string WithIsr(string chip, int vector)
+    {
+        var prog = new ProgramIR().WithGeometry(chip);
+        prog.Functions.Add(new Function { Name = "main", Body = [] });
+        prog.Functions.Add(new Function
+        {
+            Name = "isr", Body = [], IsInterrupt = true, InterruptVector = vector,
+        });
+        var sw = new StringWriter();
+        new AvrCodeGen(new DeviceConfig { TargetChip = chip, Arch = "avr" }).Compile(prog, sw);
+        return sw.ToString().Replace("\r\n", "\n");
+    }
+
+    [Fact]
+    public void AnAtmega32u4Handler_PastTheAtmega328pTable_GetsItsSlot()
+    {
+        // ADC is vector 29 on the ATmega32U4: byte address 0x3A, past the old 0x32 limit.
+        Assert.Contains(".org 0x003A\n\tRJMP\tisr", WithIsr("atmega32u4", 0x3A));
+    }
+
+    [Fact]
+    public void AVectorTheChipDoesNotHave_IsRefused_NamingTheChipsRange()
+    {
+        var ex = Assert.ThrowsAny<Exception>(() => WithIsr("atmega328p", 0x3A));
+        Assert.Contains("0x02..0x32 for atmega328p", ex.Message);
+    }
+
     [Theory]
     [InlineData("atmega48")]
     [InlineData("atmega48p")]
