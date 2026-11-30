@@ -17,7 +17,11 @@ namespace PyMCU.Backend.Targets.AVR;
 /// RamStart and HasJmpCall stay because they are core layout, not geometry: no
 /// device_info() argument declares either one.
 /// </summary>
-internal readonly record struct AvrDevice(int RamStart, bool HasJmpCall);
+// Vectors counts the reset vector: it is _VECTORS_SIZE / slot size in the chip's avr-libc
+// header. 26 is the ATmega328P's own table and what every chip was given before the count
+// was per chip; only a part with MORE vectors states its own, because a table cut short
+// leaves the handlers past it unreachable and puts program code where their slots belong.
+internal readonly record struct AvrDevice(int RamStart, bool HasJmpCall, int Vectors = 26);
 
 /// <summary>One row of the catalog as published by <c>pymcuc-avr devices</c>.</summary>
 public record DeviceEntry(string Chip, int RamStart, bool HasJmpCall);
@@ -37,8 +41,8 @@ public static class AvrDevices
         ["atmega168p"] = new(0x100, true),
         ["atmega328"]  = new(0x100, true),
         ["atmega328p"] = new(0x100, true),
-        ["atmega32u4"] = new(0x100, true),
-        ["atmega2560"] = new(0x200, true),
+        ["atmega32u4"] = new(0x100, true, 43),
+        ["atmega2560"] = new(0x200, true, 57),
         ["attiny13"]   = new(0x60, false),
         ["attiny13a"]  = new(0x60, false),
         ["attiny24"]   = new(0x60, false),

@@ -1599,15 +1599,18 @@ public class AvrCodeGen(DeviceConfig cfg) : CodeGen
         var isrMap = new SortedDictionary<int, Function>();
         foreach (var func in program.Functions.Where(func => func.IsInterrupt))
         {
-            // The vector is a byte address into the table emitted below (vec*2 for vec in
-            // 1..25, i.e. the even addresses 0x02..0x32). A vector outside that range — or
+            // The vector is a byte address into the table emitted below (vec*2 for each
+            // vector the chip has after reset: 0x02..0x32 on an ATmega328P, 0x02..0x54 on
+            // an ATmega32U4). A vector outside that range — or
             // an odd one — would never match a table slot, so the handler was silently
             // dropped (it ran as dead code, the vector jumped to __bad_interrupt). Reject it.
-            if (func.InterruptVector < 2 || func.InterruptVector > 50 || (func.InterruptVector & 1) != 0)
+            var lastVector = (Device().Vectors - 1) * 2;
+            if (func.InterruptVector < 2 || func.InterruptVector > lastVector || (func.InterruptVector & 1) != 0)
             {
                 throw new Exception(
                     $"@interrupt vector 0x{func.InterruptVector:X} on '{func.Name}' is out of range; " +
-                    "expected an even vector address in 0x02..0x32 (e.g. 0x04 for INT0, 0x20 for TIMER0_OVF)");
+                    $"expected an even vector address in 0x02..0x{lastVector:X2} for {LayoutChip()} " +
+                    "(twice the vector number in the chip's header)");
             }
 
             // Add duplicate ISR check that was missing in the C# port
@@ -1636,7 +1639,7 @@ public class AvrCodeGen(DeviceConfig cfg) : CodeGen
         // so the table is half as wide (.org = vec).
         // _avra_to_gnuas() doubles the word .org to a byte .org either way.
         var vecWordStride = HasJmpCall() ? 2 : 1;
-        for (var vec = 1; vec <= 25; vec++)
+        for (var vec = 1; vec < Device().Vectors; vec++)
         {
             EmitRaw($".org 0x{vec * vecWordStride:X4}");
 
