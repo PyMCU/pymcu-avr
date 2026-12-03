@@ -51,6 +51,7 @@ def on_event():
 
 
 def main():
+    global rx
     uart = UART(9600)
     i2c  = I2C(0x42)
 

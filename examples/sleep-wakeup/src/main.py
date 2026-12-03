@@ -24,6 +24,7 @@ def int0_isr():
 
 
 def main():
+    global woke
     uart = UART(9600)
     btn  = Pin("PD2", Pin.IN, pull=Pin.PULL_UP)
 

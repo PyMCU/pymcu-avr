@@ -33,6 +33,7 @@ def adc_isr():
 
 
 def main():
+    global done
     uart = UART(9600)
     adc  = AnalogPin("PC0")
     adc.irq(adc_isr)

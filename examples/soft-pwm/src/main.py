@@ -40,6 +40,7 @@ def duty_value(phase: uint8) -> uint8:
 
 
 def main():
+    global tick
     led   = Pin("PB5", Pin.OUT)
     uart  = UART(9600)
     timer = Timer(0, 1024)

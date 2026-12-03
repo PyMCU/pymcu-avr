@@ -32,6 +32,7 @@ def on_overflow():
 
 
 def main():
+    global tick
     led  = Pin("PB5", Pin.OUT)
     uart = UART(9600)
 

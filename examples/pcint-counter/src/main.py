@@ -24,6 +24,7 @@ def pcint0_isr():
 
 
 def main():
+    global edge
     btn  = Pin("PB0", Pin.IN, pull=Pin.PULL_UP)
     uart = UART(9600)
     btn.irq(3, pcint0_isr)

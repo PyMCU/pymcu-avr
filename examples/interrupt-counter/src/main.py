@@ -28,6 +28,7 @@ def int0_isr():
 
 
 def main():
+    global pressed
     led  = Pin("PB5", Pin.OUT)
     btn  = Pin("PD2", Pin.IN, pull=Pin.PULL_UP)
     uart = UART(9600)
