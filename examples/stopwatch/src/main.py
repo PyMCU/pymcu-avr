@@ -53,6 +53,7 @@ def int1_isr():
 
 
 def main():
+    global start_f, reset_f, tick_f
     DDRB[5] = 1
 
     # Timer0: normal mode, prescaler 1024 — OVF every 65536/16MHz*1024 ~= 4.096ms

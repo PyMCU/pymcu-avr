@@ -35,6 +35,7 @@ def on_press():
 
 
 def main():
+    global pressed
     btn  = Pin("PD2", Pin.IN, pull=Pin.PULL_UP)
     uart = UART(9600)
 

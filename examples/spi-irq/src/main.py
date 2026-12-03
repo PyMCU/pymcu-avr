@@ -42,6 +42,7 @@ def on_byte():
 
 
 def main():
+    global rx
     uart = UART(9600)
     spi  = SPI(SPI.PERIPHERAL)
 
