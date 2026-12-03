@@ -2850,8 +2850,8 @@
   "default-constructor": {
    "rc": 0,
    "violations": [
-    "generate|read-never-written|main|'tmp_25' is read but this function never writes it and it is not a parameter -- it names a slot in somebody else's frame",
-    "unify-widths|read-never-written|main|'tmp_25' is read but this function never writes it and it is not a parameter -- it names a slot in somebody else's frame"
+    "generate|read-never-written|main|'tmp_25_main' is read but this function never writes it and it is not a parameter -- it names a slot in somebody else's frame",
+    "unify-widths|read-never-written|main|'tmp_25_main' is read but this function never writes it and it is not a parameter -- it names a slot in somebody else's frame"
    ]
   },
   "delay-outline": {
@@ -3813,8 +3813,8 @@
   "print-order-effects": {
    "rc": 0,
    "violations": [
-    "generate|read-never-written|main|'tmp_26' is read but this function never writes it and it is not a parameter -- it names a slot in somebody else's frame",
-    "unify-widths|read-never-written|main|'tmp_26' is read but this function never writes it and it is not a parameter -- it names a slot in somebody else's frame"
+    "generate|read-never-written|main|'tmp_26_main' is read but this function never writes it and it is not a parameter -- it names a slot in somebody else's frame",
+    "unify-widths|read-never-written|main|'tmp_26_main' is read but this function never writes it and it is not a parameter -- it names a slot in somebody else's frame"
    ]
   },
   "print-strings": {
