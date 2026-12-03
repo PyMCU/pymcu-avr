@@ -30,7 +30,7 @@ public class ZcaMixedFoldAndShareTests
     public void BuildFirmware() => _session = new SimSession(PymcuCompiler.BuildFixture("zca-mixed-fold-and-share"));
 
     [Test]
-    public void FlashSize_Is934Bytes()
+    public void FlashSize_Is922Bytes()
     {
         // 602 B without any observable output (the number RFC 0006's first draft
         // measured); printing the five values so behaviour is checkable, not just
@@ -55,7 +55,10 @@ public class ZcaMixedFoldAndShareTests
         // code runs now applies to both -- +4 B, two instructions, a real
         // correctness cost paid by a real static-duration register home, not
         // a regression.
-        FlashBytes(PymcuCompiler.BuildFixture("zca-mixed-fold-and-share")).Should().Be(934,
+        // 934 -> 922: the optimizer cleans a function up again once the outliner strips its
+        // @inline markers, which folds the `op tmp; copy tmp -> var` pairs the markers
+        // kept apart: -12 B.
+        FlashBytes(PymcuCompiler.BuildFixture("zca-mixed-fold-and-share")).Should().Be(922,
             "this fixture's baseline before RFC 0006's per-field fold (Phase 3) lands; " +
             "a change here needs the RFC's baseline JSON updated alongside it, not silently");
     }

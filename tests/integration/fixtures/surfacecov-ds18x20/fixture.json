@@ -29,5 +29,5 @@
   }
  },
  "max_ms": 30000,
- "expect_build_fail": "no storage behind them, so it cannot be indexed at run time"
+ "expect_build_fail": "does not define __getitem__, so 'buf[...]' has no meaning"
 }
