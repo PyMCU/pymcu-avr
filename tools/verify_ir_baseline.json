@@ -1349,8 +1349,8 @@
    "rc": 0,
    "violations": []
   },
-  "406_shortcircuit_narrow_unguarded_refused": {
-   "rc": 1,
+  "406_shortcircuit_narrow_unguarded": {
+   "rc": 0,
    "violations": []
   },
   "407_inline_method_cmp_condition": {
