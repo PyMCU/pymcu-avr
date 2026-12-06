@@ -5074,6 +5074,14 @@
   "953_match_sequence_over_run_time_array": {
    "rc": 0,
    "violations": []
+  },
+  "983_optional_module_global_unnarrowed_value_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "985_optional_module_global_none_with_float_refused": {
+   "rc": 1,
+   "violations": []
   }
  },
  "version": 1
