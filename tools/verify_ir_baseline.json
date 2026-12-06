@@ -2019,90 +2019,6 @@
    "rc": 1,
    "violations": []
   },
-  "610_heap_row_alias": {
-   "rc": 0,
-   "violations": []
-  },
-  "611_enumerate_element_to_buffer_param": {
-   "rc": 1,
-   "violations": []
-  },
-  "612_subscript_element_to_buffer_param": {
-   "rc": 1,
-   "violations": []
-  },
-  "613_for_tuple_runtime_elements": {
-   "rc": 0,
-   "violations": []
-  },
-  "614_grid_row_slice_copy": {
-   "rc": 0,
-   "violations": []
-  },
-  "615_value_tracking_alias_to_buffer_param": {
-   "rc": 1,
-   "violations": []
-  },
-  "616_for_tuple_eager_evaluation": {
-   "rc": 0,
-   "violations": []
-  },
-  "617_for_tuple_last_value_after_loop": {
-   "rc": 0,
-   "violations": []
-  },
-  "618_grid_row_slice_negative_step": {
-   "rc": 0,
-   "violations": []
-  },
-  "619_for_loop_var_reuse_across_loops": {
-   "rc": 0,
-   "violations": []
-  },
-  "620_proven_pow2_mod_negative_dividend": {
-   "rc": 0,
-   "violations": []
-  },
-  "621_proven_pow2_mod_toroidal_boundary": {
-   "rc": 0,
-   "violations": []
-  },
-  "622_mod_divisor_not_narrowable_stays_correct": {
-   "rc": 0,
-   "violations": []
-  },
-  "623_proven_pow2_mod_mask_keeps_original_width": {
-   "rc": 0,
-   "violations": []
-  },
-  "624_proven_pow2_mod_shared_param_not_specialized": {
-   "rc": 0,
-   "violations": []
-  },
-  "625_proven_pow2_mod_shared_param_reversed_calls": {
-   "rc": 0,
-   "violations": []
-  },
-  "626_proven_pow2_mod_shared_param_def_before_caller": {
-   "rc": 0,
-   "violations": []
-  },
-  "627_proven_pow2_mod_field_write_in_loop_voids_proof": {
-   "rc": 0,
-   "violations": []
-  },
-  "628_proven_pow2_mod_alias_outline_field_write": {
-   "rc": 0,
-   "violations": []
-  },
-  "629_proven_pow2_mod_reassign_in_if_break": {
-   "rc": 0,
-   "violations": []
-  },
-  "630_proven_pow2_mod_reassign_before_raise": {
-   "rc": 0,
-   "violations": []
-  },
   "631_divmod_uint32_literal_folds": {
    "rc": 0,
    "violations": []
@@ -2176,386 +2092,6 @@
    "violations": []
   },
   "656_tuple_return_or_left_instance_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "660_buffer_param_local_alias_forwarded": {
-   "rc": 0,
-   "violations": []
-  },
-  "661_for_tuple_break_keeps_executed_element": {
-   "rc": 0,
-   "violations": []
-  },
-  "662_inner_empty_range_keeps_outer_loop_var": {
-   "rc": 0,
-   "violations": []
-  },
-  "663_tuple_unpack_buffer_alias_forwarded": {
-   "rc": 0,
-   "violations": []
-  },
-  "664_call_result_buffer_alias_forwarded": {
-   "rc": 0,
-   "violations": []
-  },
-  "665_rebind_drops_stale_proven_scalar_mark": {
-   "rc": 0,
-   "violations": []
-  },
-  "666_for_tuple_break_keeps_wider_width": {
-   "rc": 0,
-   "violations": []
-  },
-  "667_for_tuple_no_break_keeps_wider_width": {
-   "rc": 0,
-   "violations": []
-  },
-  "668_for_tuple_signed_unsigned_width_join": {
-   "rc": 0,
-   "violations": []
-  },
-  "669_for_tuple_int32_uint32_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "670_exception_handler_never_proves_pretry_divisor": {
-   "rc": 0,
-   "violations": []
-  },
-  "671_exception_handler_plain_read_still_sees_the_write": {
-   "rc": 0,
-   "violations": []
-  },
-  "672_walrus_short_circuit_never_proves_divisor": {
-   "rc": 0,
-   "violations": []
-  },
-  "673_walrus_in_while_never_proves_divisor_for_any_iteration": {
-   "rc": 0,
-   "violations": []
-  },
-  "674_for_tuple_float_int_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "720_for_loop_element_over_real_buffer_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "721_tuple_unpack_element_from_subscript_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "722_inline_proven_scalar_return_passed_directly_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "723_noninline_proven_scalar_return_passed_directly_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "724_proven_scalar_return_assigned_first_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "725_field_subscript_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "726_slice_element_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "727_walrus_of_subscript_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "728_ternary_both_arms_scalar_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "740_instance_on_one_branch_arm_tuple_return_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "741_instance_on_one_branch_arm_single_return_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "742_produced_instance_alias_survives_label_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "743_scalar_rebind_after_instance_returns_scalar": {
-   "rc": 0,
-   "violations": []
-  },
-  "744_walrus_scalar_rebind_after_instance_returns_scalar": {
-   "rc": 0,
-   "violations": []
-  },
-  "745_for_literal_scalar_rebind_after_instance": {
-   "rc": 0,
-   "violations": []
-  },
-  "746_for_range_scalar_rebind_after_instance": {
-   "rc": 0,
-   "violations": []
-  },
-  "747_for_array_scalar_rebind_after_instance": {
-   "rc": 0,
-   "violations": []
-  },
-  "748_for_over_instance_tuple_reads_fields": {
-   "rc": 0,
-   "violations": []
-  },
-  "749_for_over_instance_post_loop_still_instance_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "750_foreign_module_local_never_unmarks_entry_instance": {
-   "rc": 0,
-   "violations": []
-  },
-  "751_tuple_unpack_rebind_clears_maybe_instance": {
-   "rc": 0,
-   "violations": []
-  },
-  "752_unpack_of_maybe_instance_element_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "753_unpack_of_instance_element_aliases_the_object": {
-   "rc": 0,
-   "violations": []
-  },
-  "754_ternary_wrapping_maybe_instance_return_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "755_or_wrapping_maybe_instance_return_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "756_and_wrapping_maybe_instance_return_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "757_with_as_rebind_clears_maybe_instance": {
-   "rc": 0,
-   "violations": []
-  },
-  "758_except_as_rebind_clears_maybe_instance": {
-   "rc": 0,
-   "violations": []
-  },
-  "759_walrus_rebind_clears_maybe_instance": {
-   "rc": 0,
-   "violations": []
-  },
-  "760_augassign_on_maybe_instance_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "761_assign_of_wrapped_maybe_instance_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "762_scalar_rebind_clears_const_tuple_print": {
-   "rc": 0,
-   "violations": []
-  },
-  "763_scalar_rebind_clears_array_print": {
-   "rc": 0,
-   "violations": []
-  },
-  "764_fstring_self_rebind_keeps_buffer": {
-   "rc": 0,
-   "violations": []
-  },
-  "765_for_tuple_iter_rebind_clears_maybe_instance": {
-   "rc": 0,
-   "violations": []
-  },
-  "766_match_capture_rebind_clears_maybe_instance": {
-   "rc": 0,
-   "violations": []
-  },
-  "767_chained_assign_rebind_clears_maybe_instance": {
-   "rc": 0,
-   "violations": []
-  },
-  "768_unpack_starred_rebind_clears_maybe_instance": {
-   "rc": 0,
-   "violations": []
-  },
-  "769_unpack_call_result_rebind_clears_maybe_instance": {
-   "rc": 0,
-   "violations": []
-  },
-  "770_unpack_of_instance_call_result_aliases": {
-   "rc": 0,
-   "violations": []
-  },
-  "787_ternary_between_two_buffers_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "788_list_of_buffers_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "789_alias_reassigned_under_true_branch_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "790_alias_reassigned_under_false_branch_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "792_alias_bound_only_inside_an_if_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "800_chip_fact_from_import_folds": {
-   "rc": 0,
-   "violations": []
-  },
-  "801_chip_fact_alias_folds": {
-   "rc": 0,
-   "violations": []
-  },
-  "802_chip_freq_from_import_folds": {
-   "rc": 0,
-   "violations": []
-  },
-  "803_chips_module_alias_folds": {
-   "rc": 0,
-   "violations": []
-  },
-  "804_chip_fact_rebind_shadow_wins": {
-   "rc": 0,
-   "violations": []
-  },
-  "805_chip_descriptor_member_value": {
-   "rc": 0,
-   "violations": []
-  },
-  "806_chip_fcpu_from_import": {
-   "rc": 0,
-   "violations": []
-  },
-  "807_chip_fcpu_alias": {
-   "rc": 0,
-   "violations": []
-  },
-  "808_chip_timebase_from_import": {
-   "rc": 0,
-   "violations": []
-  },
-  "809_chip_size_members": {
-   "rc": 0,
-   "violations": []
-  },
-  "810_chip_name_bare_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "811_fcpu_bare_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "812_chip_arch_condition_unbound_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "813_timebase_bare_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "814_sys_platform_unbound_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "815_uname_unbound_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "816_user_sys_shadow_no_fold": {
-   "rc": 0,
-   "violations": []
-  },
-  "817_chips_module_member_compile": {
-   "rc": 0,
-   "violations": []
-  },
-  "865_annotated_list_of_lists_repeat_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "870_class_str_attribute_declared_in_body": {
-   "rc": 0,
-   "violations": []
-  },
-  "871_class_str_attribute_assigned_after_body": {
-   "rc": 0,
-   "violations": []
-  },
-  "872_instance_overrides_class_str_attribute": {
-   "rc": 0,
-   "violations": []
-  },
-  "873_class_str_attribute_passed_to_function": {
-   "rc": 0,
-   "violations": []
-  },
-  "874_from_import_rebind_top_level": {
-   "rc": 0,
-   "violations": []
-  },
-  "875_from_import_rebind_inside_if": {
-   "rc": 0,
-   "violations": []
-  },
-  "876_from_import_no_rebind_keeps_source_value": {
-   "rc": 0,
-   "violations": []
-  },
-  "877_from_import_rebind_only_inside_function_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "885_math_gamma_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "915_enumerate_field_list_of_run_time_values_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "950_type_parameter_duplicate_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "951_class_type_parameter_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "952_match_star_pattern_refused_with_runtime_elements": {
-   "rc": 1,
-   "violations": []
-  },
-  "953_match_sequence_over_run_time_array": {
-   "rc": 0,
-   "violations": []
-  },
-  "983_optional_module_global_unnarrowed_value_refused": {
-   "rc": 1,
-   "violations": []
-  },
-  "985_optional_module_global_none_with_float_refused": {
    "rc": 1,
    "violations": []
   },
@@ -5081,6 +4617,470 @@
   },
   "zca-slot": {
    "rc": 0,
+   "violations": []
+  },
+  "611_enumerate_element_to_buffer_param": {
+   "rc": 1,
+   "violations": []
+  },
+  "612_subscript_element_to_buffer_param": {
+   "rc": 1,
+   "violations": []
+  },
+  "615_value_tracking_alias_to_buffer_param": {
+   "rc": 1,
+   "violations": []
+  },
+  "616_for_tuple_eager_evaluation": {
+   "rc": 0,
+   "violations": []
+  },
+  "617_for_tuple_last_value_after_loop": {
+   "rc": 0,
+   "violations": []
+  },
+  "618_grid_row_slice_negative_step": {
+   "rc": 0,
+   "violations": []
+  },
+  "619_for_loop_var_reuse_across_loops": {
+   "rc": 0,
+   "violations": []
+  },
+  "669_for_tuple_int32_uint32_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "674_for_tuple_float_int_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "720_for_loop_element_over_real_buffer_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "721_tuple_unpack_element_from_subscript_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "722_inline_proven_scalar_return_passed_directly_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "723_noninline_proven_scalar_return_passed_directly_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "724_proven_scalar_return_assigned_first_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "725_field_subscript_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "726_slice_element_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "727_walrus_of_subscript_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "728_ternary_both_arms_scalar_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "740_instance_on_one_branch_arm_tuple_return_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "741_instance_on_one_branch_arm_single_return_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "742_produced_instance_alias_survives_label_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "743_scalar_rebind_after_instance_returns_scalar": {
+   "rc": 0,
+   "violations": []
+  },
+  "744_walrus_scalar_rebind_after_instance_returns_scalar": {
+   "rc": 0,
+   "violations": []
+  },
+  "745_for_literal_scalar_rebind_after_instance": {
+   "rc": 0,
+   "violations": []
+  },
+  "746_for_range_scalar_rebind_after_instance": {
+   "rc": 0,
+   "violations": []
+  },
+  "747_for_array_scalar_rebind_after_instance": {
+   "rc": 0,
+   "violations": []
+  },
+  "748_for_over_instance_tuple_reads_fields": {
+   "rc": 0,
+   "violations": []
+  },
+  "749_for_over_instance_post_loop_still_instance_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "750_foreign_module_local_never_unmarks_entry_instance": {
+   "rc": 0,
+   "violations": []
+  },
+  "610_heap_row_alias": {
+   "rc": 0,
+   "violations": []
+  },
+  "613_for_tuple_runtime_elements": {
+   "rc": 0,
+   "violations": []
+  },
+  "614_grid_row_slice_copy": {
+   "rc": 0,
+   "violations": []
+  },
+  "620_proven_pow2_mod_negative_dividend": {
+   "rc": 0,
+   "violations": []
+  },
+  "621_proven_pow2_mod_toroidal_boundary": {
+   "rc": 0,
+   "violations": []
+  },
+  "622_mod_divisor_not_narrowable_stays_correct": {
+   "rc": 0,
+   "violations": []
+  },
+  "623_proven_pow2_mod_mask_keeps_original_width": {
+   "rc": 0,
+   "violations": []
+  },
+  "624_proven_pow2_mod_shared_param_not_specialized": {
+   "rc": 0,
+   "violations": []
+  },
+  "625_proven_pow2_mod_shared_param_reversed_calls": {
+   "rc": 0,
+   "violations": []
+  },
+  "626_proven_pow2_mod_shared_param_def_before_caller": {
+   "rc": 0,
+   "violations": []
+  },
+  "627_proven_pow2_mod_field_write_in_loop_voids_proof": {
+   "rc": 0,
+   "violations": []
+  },
+  "628_proven_pow2_mod_alias_outline_field_write": {
+   "rc": 0,
+   "violations": []
+  },
+  "629_proven_pow2_mod_reassign_in_if_break": {
+   "rc": 0,
+   "violations": []
+  },
+  "630_proven_pow2_mod_reassign_before_raise": {
+   "rc": 0,
+   "violations": []
+  },
+  "660_buffer_param_local_alias_forwarded": {
+   "rc": 0,
+   "violations": []
+  },
+  "661_for_tuple_break_keeps_executed_element": {
+   "rc": 0,
+   "violations": []
+  },
+  "662_inner_empty_range_keeps_outer_loop_var": {
+   "rc": 0,
+   "violations": []
+  },
+  "663_tuple_unpack_buffer_alias_forwarded": {
+   "rc": 0,
+   "violations": []
+  },
+  "664_call_result_buffer_alias_forwarded": {
+   "rc": 0,
+   "violations": []
+  },
+  "665_rebind_drops_stale_proven_scalar_mark": {
+   "rc": 0,
+   "violations": []
+  },
+  "666_for_tuple_break_keeps_wider_width": {
+   "rc": 0,
+   "violations": []
+  },
+  "667_for_tuple_no_break_keeps_wider_width": {
+   "rc": 0,
+   "violations": []
+  },
+  "668_for_tuple_signed_unsigned_width_join": {
+   "rc": 0,
+   "violations": []
+  },
+  "670_exception_handler_never_proves_pretry_divisor": {
+   "rc": 0,
+   "violations": []
+  },
+  "671_exception_handler_plain_read_still_sees_the_write": {
+   "rc": 0,
+   "violations": []
+  },
+  "672_walrus_short_circuit_never_proves_divisor": {
+   "rc": 0,
+   "violations": []
+  },
+  "673_walrus_in_while_never_proves_divisor_for_any_iteration": {
+   "rc": 0,
+   "violations": []
+  },
+  "751_tuple_unpack_rebind_clears_maybe_instance": {
+   "rc": 0,
+   "violations": []
+  },
+  "752_unpack_of_maybe_instance_element_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "753_unpack_of_instance_element_aliases_the_object": {
+   "rc": 0,
+   "violations": []
+  },
+  "754_ternary_wrapping_maybe_instance_return_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "755_or_wrapping_maybe_instance_return_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "756_and_wrapping_maybe_instance_return_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "757_with_as_rebind_clears_maybe_instance": {
+   "rc": 0,
+   "violations": []
+  },
+  "758_except_as_rebind_clears_maybe_instance": {
+   "rc": 0,
+   "violations": []
+  },
+  "759_walrus_rebind_clears_maybe_instance": {
+   "rc": 0,
+   "violations": []
+  },
+  "760_augassign_on_maybe_instance_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "761_assign_of_wrapped_maybe_instance_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "762_scalar_rebind_clears_const_tuple_print": {
+   "rc": 0,
+   "violations": []
+  },
+  "763_scalar_rebind_clears_array_print": {
+   "rc": 0,
+   "violations": []
+  },
+  "764_fstring_self_rebind_keeps_buffer": {
+   "rc": 0,
+   "violations": []
+  },
+  "765_for_tuple_iter_rebind_clears_maybe_instance": {
+   "rc": 0,
+   "violations": []
+  },
+  "766_match_capture_rebind_clears_maybe_instance": {
+   "rc": 0,
+   "violations": []
+  },
+  "767_chained_assign_rebind_clears_maybe_instance": {
+   "rc": 0,
+   "violations": []
+  },
+  "768_unpack_starred_rebind_clears_maybe_instance": {
+   "rc": 0,
+   "violations": []
+  },
+  "769_unpack_call_result_rebind_clears_maybe_instance": {
+   "rc": 0,
+   "violations": []
+  },
+  "770_unpack_of_instance_call_result_aliases": {
+   "rc": 0,
+   "violations": []
+  },
+  "800_chip_fact_from_import_folds": {
+   "rc": 0,
+   "violations": []
+  },
+  "801_chip_fact_alias_folds": {
+   "rc": 0,
+   "violations": []
+  },
+  "802_chip_freq_from_import_folds": {
+   "rc": 0,
+   "violations": []
+  },
+  "803_chips_module_alias_folds": {
+   "rc": 0,
+   "violations": []
+  },
+  "804_chip_fact_rebind_shadow_wins": {
+   "rc": 0,
+   "violations": []
+  },
+  "805_chip_descriptor_member_value": {
+   "rc": 0,
+   "violations": []
+  },
+  "806_chip_fcpu_from_import": {
+   "rc": 0,
+   "violations": []
+  },
+  "807_chip_fcpu_alias": {
+   "rc": 0,
+   "violations": []
+  },
+  "808_chip_timebase_from_import": {
+   "rc": 0,
+   "violations": []
+  },
+  "809_chip_size_members": {
+   "rc": 0,
+   "violations": []
+  },
+  "810_chip_name_bare_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "811_fcpu_bare_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "812_chip_arch_condition_unbound_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "813_timebase_bare_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "814_sys_platform_unbound_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "815_uname_unbound_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "816_user_sys_shadow_no_fold": {
+   "rc": 0,
+   "violations": []
+  },
+  "817_chips_module_member_compile": {
+   "rc": 0,
+   "violations": []
+  },
+  "787_ternary_between_two_buffers_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "788_list_of_buffers_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "789_alias_reassigned_under_true_branch_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "790_alias_reassigned_under_false_branch_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "792_alias_bound_only_inside_an_if_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "865_annotated_list_of_lists_repeat_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "870_class_str_attribute_declared_in_body": {
+   "rc": 0,
+   "violations": []
+  },
+  "871_class_str_attribute_assigned_after_body": {
+   "rc": 0,
+   "violations": []
+  },
+  "872_instance_overrides_class_str_attribute": {
+   "rc": 0,
+   "violations": []
+  },
+  "873_class_str_attribute_passed_to_function": {
+   "rc": 0,
+   "violations": []
+  },
+  "874_from_import_rebind_top_level": {
+   "rc": 0,
+   "violations": []
+  },
+  "875_from_import_rebind_inside_if": {
+   "rc": 0,
+   "violations": []
+  },
+  "876_from_import_no_rebind_keeps_source_value": {
+   "rc": 0,
+   "violations": []
+  },
+  "877_from_import_rebind_only_inside_function_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "885_math_gamma_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "915_enumerate_field_list_of_run_time_values_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "950_type_parameter_duplicate_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "951_class_type_parameter_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "952_match_star_pattern_refused_with_runtime_elements": {
+   "rc": 1,
+   "violations": []
+  },
+  "953_match_sequence_over_run_time_array": {
+   "rc": 0,
+   "violations": []
+  },
+  "983_optional_module_global_unnarrowed_value_refused": {
+   "rc": 1,
+   "violations": []
+  },
+  "985_optional_module_global_none_with_float_refused": {
+   "rc": 1,
    "violations": []
   }
  },
