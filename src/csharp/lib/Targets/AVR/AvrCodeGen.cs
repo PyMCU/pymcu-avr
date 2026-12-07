@@ -2712,6 +2712,16 @@ public class AvrCodeGen(DeviceConfig cfg) : CodeGen
         }
     }
 
+    // A comparison runs at the width of the WIDER operand: a constant on the left
+    // (`65534 == v` with v an int32) is typed by its magnitude and must not narrow the
+    // compare to its own two bytes. LoadIntoReg widens the narrower side with its sign.
+    private static DataType CompareType(Val src1, Val src2)
+    {
+        var t1 = GetValType(src1);
+        var t2 = GetValType(src2);
+        return t2.SizeOf() > t1.SizeOf() ? t2 : t1;
+    }
+
     private void EmitCompare(Val src1, Val src2, DataType type)
     {
         LoadIntoReg(src1, "R24", type);
@@ -2828,7 +2838,7 @@ public class AvrCodeGen(DeviceConfig cfg) : CodeGen
             EmitFloatCompareJump(src1, src2, cond, target);
             return;
         }
-        EmitCompare(src1, src2, GetValType(src1));
+        EmitCompare(src1, src2, CompareType(src1, src2));
         EmitBranch(branch, target);
     }
 
@@ -2840,7 +2850,7 @@ public class AvrCodeGen(DeviceConfig cfg) : CodeGen
             return;
         }
 
-        var type = GetValType(jle.Src1);
+        var type = CompareType(jle.Src1, jle.Src2);
         bool signed = IsSignedComparison(jle.Src1, jle.Src2);
         string brLo = signed ? "BRLT" : "BRLO";
 
@@ -2887,7 +2897,7 @@ public class AvrCodeGen(DeviceConfig cfg) : CodeGen
             return;
         }
 
-        var type = GetValType(jgt.Src1);
+        var type = CompareType(jgt.Src1, jgt.Src2);
         bool signed = IsSignedComparison(jgt.Src1, jgt.Src2);
         LoadIntoReg(jgt.Src1, "R24", type);
 
@@ -3946,6 +3956,9 @@ public class AvrCodeGen(DeviceConfig cfg) : CodeGen
         // destination (e.g. uint16 >> 8 → uint8 must operate as 16-bit to read the
         // high byte; int32 < int32 → uint8 must compare all four bytes).
         var src1Type = GetValType(b.Src1);
+        if (b.Op is IrBinOp.Equal or IrBinOp.NotEqual or IrBinOp.LessThan or IrBinOp.LessEqual
+                 or IrBinOp.GreaterThan or IrBinOp.GreaterEqual)
+            src1Type = CompareType(b.Src1, b.Src2);
         var opType = (b.Op is IrBinOp.Div or IrBinOp.FloorDiv or IrBinOp.Mod
                              or IrBinOp.RShift or IrBinOp.LShift or IrBinOp.BitAnd
                              or IrBinOp.BitOr or IrBinOp.BitXor
