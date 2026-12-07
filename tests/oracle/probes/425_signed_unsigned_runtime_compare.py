@@ -1,6 +1,5 @@
 # expect: match
 # doc: https://github.com/PyMCU/PyMCU/issues/525
-# tracked: #525
 # `a < b` with an int8 on the left and a RUNTIME uint8 on the right is evaluated as if the
 # right operand were signed: 200 read as a signed byte is -56, and the emulator answers
 # False where CPython answers True.
